@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Estudos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- TELA DE LOGIN/CADASTRO -->
+  <div id="authContainer" class="auth-container">
+    <div class="auth-box">
+      <h1>📚 Plataforma de Estudos</h1>
+      
+      <!-- FORM LOGIN -->
+      <form id="loginForm" class="auth-form active">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Senha" required>
+        <button type="submit" class="btn-primary">Entrar</button>
+        <p class="auth-toggle">Não tem conta? <a href="#" onclick="toggleForms()">Cadastre-se</a></p>
+      </form>
+
+      <!-- FORM CADASTRO -->
+      <form id="registerForm" class="auth-form">
+        <h2>Cadastro</h2>
+        <input type="text" id="registerName" placeholder="Nome completo" required>
+        <input type="email" id="registerEmail" placeholder="Email" required>
+        <input type="password" id="registerPassword" placeholder="Senha" required>
+        <input type="password" id="registerConfirmPassword" placeholder="Confirmar senha" required>
+        <button type="submit" class="btn-primary">Cadastrar</button>
+        <p class="auth-toggle">Já tem conta? <a href="#" onclick="toggleForms()">Faça login</a></p>
+      </form>
+
+      <div id="authMessage" class="message"></div>
+    </div>
+  </div>
+
+  <!-- TELA PRINCIPAL (APP) -->
+  <div id="appContainer" class="app-container hidden">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-content">
+        <h1>📚 Plataforma de Estudos</h1>
+        <div class="header-user">
+          <span id="userName"></span>
+          <button id="logoutBtn" class="btn-logout">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- SIDEBAR - LISTA DE MATÉRIAS -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Minhas Matérias</h3>
+          <button id="addSubjectBtn" class="btn-add">+</button>
+        </div>
+        <div id="subjectsList" class="subjects-list"></div>
+      </aside>
+
+      <!-- CONTENT - DETALHES DA MATÉRIA -->
+      <section class="content">
+        <div id="noSubjectSelected" class="no-selection">
+          <p>Selecione uma matéria ou crie uma nova para começar</p>
+        </div>
+
+        <div id="subjectDetail" class="subject-detail hidden">
+          <div class="subject-header">
+            <div class="subject-title-section">
+              <h2 id="subjectTitleDisplay"></h2>
+              <label class="checkbox-completed">
+                <input type="checkbox" id="subjectCompleted">
+                <span>Concluído</span>
+              </label>
+            </div>
+            <button id="deleteSubjectBtn" class="btn-delete">🗑️ Deletar</button>
+          </div>
+
+          <!-- ANOTAÇÕES -->
+          <div class="notes-section">
+            <div class="notes-header">
+              <h3>Anotações</h3>
+              <button id="addNoteBtn" class="btn-add">+</button>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+          </div>
+
+          <!-- FORMULÁRIO PARA ADICIONAR ANOTAÇÃO -->
+          <div id="addNoteForm" class="add-note-form hidden">
+            <textarea id="noteContent" placeholder="Digite sua anotação aqui..." rows="5"></textarea>
+            <div class="form-buttons">
+              <button id="saveNoteBtn" class="btn-primary">Salvar Anotação</button>
+              <button id="cancelNoteBtn" class="btn-secondary">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL PARA ADICIONAR MATÉRIA -->
+  <div id="addSubjectModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Adicionar Matéria</h2>
+      <input type="text" id="subjectTitle" placeholder="Nome da matéria" required>
+      <div class="modal-buttons">
+        <button id="saveSubjectBtn" class="btn-primary">Adicionar</button>
+        <button id="closeModalBtn" class="btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
